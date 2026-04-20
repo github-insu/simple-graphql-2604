@@ -1,10 +1,19 @@
+type Query {
+    getPostList: [Post]
+    getPost(id: ID): Post
+}
+
+type Mutation {
+    publishPost(request: PublishPostRequest): Post
+}
+
 type Post {
     id: ID
     title: String!
     content: String
 }
 
-type Query {
-    getPostList: [Post]
-    getPost(id: ID): Post
+input PublishPostRequest {
+    title: String!
+    content: String
 }
