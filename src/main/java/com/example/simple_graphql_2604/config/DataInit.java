@@ -1,5 +1,6 @@
 package com.example.simple_graphql_2604.config;
 
+import com.example.simple_graphql_2604.comment.domain.Comment;
 import com.example.simple_graphql_2604.post.domain.Post;
 import com.example.simple_graphql_2604.post.repository.PostJpaRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +19,11 @@ public class DataInit implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws Exception {
         Post post;
+        Comment comment;
         for (int i = 0; i < 100; i++) {
-            post = new Post(null, "test title " + (i+1), "test content " + (i+1));
+            post = new Post(null, "test title " + (i+1), "test content " + (i+1), null);
+            comment = new Comment(null, "test body " + (i+1), post);
+            post.addComment(comment);
             postRepository.save(post);
         }
 

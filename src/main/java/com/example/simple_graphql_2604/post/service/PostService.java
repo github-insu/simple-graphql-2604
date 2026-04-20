@@ -29,7 +29,7 @@ public class PostService {
 
     @Transactional
     public Post publish(PublishPostRequest request) {
-        Post post = new Post(null, request.title(), request.content());
+        Post post = new Post(null, request.title(), request.content(), null);
         return repository.save(post);
     }
 }

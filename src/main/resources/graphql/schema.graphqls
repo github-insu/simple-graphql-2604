@@ -1,19 +1,38 @@
 type Query {
     getPostList: [Post]
-    getPost(id: ID): Post
+    getPost(id: ID!): Post
+
+    getCommentList(postId: ID!): [Comment]
+    getComment(id: ID!): Comment
 }
 
 type Mutation {
-    publishPost(request: PublishPostRequest): Post
+    publishPost(request: PublishPostRequest!): Post!
+
+    publishComment(request: PublishCommentRequest!): Comment!
 }
 
 type Post {
     id: ID
     title: String!
     content: String
+
+    comments: [Comment!]!
+}
+
+type Comment {
+    id: ID!
+    body: String!
+
+    post: Post!
 }
 
 input PublishPostRequest {
     title: String!
     content: String
+}
+
+input PublishCommentRequest {
+    postId: ID!
+    body: String!
 }
