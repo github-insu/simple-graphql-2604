@@ -20,6 +20,8 @@ repositories {
 dependencies {
     // webmvc
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    // graphql
+    implementation 'org.springframework.boot:spring-boot-starter-graphql'
 
     // lombok
     compileOnly 'org.projectlombok:lombok'
