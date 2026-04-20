@@ -1,0 +1,3 @@
+spring:
+  application:
+    name: simple-graphql-2604
